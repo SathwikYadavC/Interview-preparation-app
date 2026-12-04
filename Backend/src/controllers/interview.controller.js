@@ -54,7 +54,10 @@ async function getInterviewReportController(req, res) {
  * @description Controller to get all interview reports of the logged in user.
  */
 async function getAllInterviewReportsController(req, res) {
-    const interviewReports = await (await interviewReportModel.find({ user: req.user._id })).toSorted({ createdAt: -1 }).select('-resume -selfDescription -jobDescription -__v -tecnicalQuestions -behavioralQuestions -skillGaps -perparationPlan');
+    const interviewReports = await interviewReportModel
+        .find({ user: req.user._id })
+        .sort({ createdAt: -1 })
+        .select('-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan');
 
     res.status(200).json({
         message: "Interview reports fetched successfully",

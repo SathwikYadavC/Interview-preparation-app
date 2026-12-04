@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 
 const Home = () => {
 
-  const {loading, generateReport} = useInterview();
+  const {loading, generateReport, reports} = useInterview();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const [resumeName, setResumeName] = useState("");
@@ -133,6 +133,34 @@ const Home = () => {
             </button>
           </footer>
         </section>
+
+          {
+            reports.length > 0 && (
+              <div className="previous-reports">
+                <h3>Previous Interview Plans</h3>
+                <ul>
+                  {reports.map((report) => (
+                    <li key={report._id}>
+                      <a href={`/interview/${report._id}`}>
+                        {new Date(report.createdAt).toLocaleString()}
+                      </a>
+                      <p
+                        className={`match-score ${
+                          report.matchScore >= 80
+                            ? "score--high"
+                            : report.matchScore >= 60
+                              ? "score--mid"
+                              : "score--low"
+                        }`}
+                      >
+                        Match Score: {report.matchScore ?? 0}%
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
 
         <footer className="home-footer">
           <span>Prepare with confidence.</span>
