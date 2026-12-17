@@ -45,7 +45,8 @@ async function registerUserController(req, res) {
         user: {
             id: user._id,
             username: user.username,
-            email: user.email
+            email: user.email,
+            skills: user.skills
         },
     })
 
@@ -86,7 +87,8 @@ async function loginUserController(req, res) {
         user: {
             id: user._id,
             username: user.username,
-            email: user.email
+            email: user.email,
+            skills: user.skills
         },
     })
 }
@@ -121,7 +123,8 @@ async function getUserController(req, res) {
         user: {
             id: user._id,
             username: user.username,
-            email: user.email
+            email: user.email,
+            skills: user.skills
         },
     })
 }

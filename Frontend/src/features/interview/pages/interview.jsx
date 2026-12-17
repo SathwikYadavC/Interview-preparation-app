@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import "../style/interview.scss";
-import { useInterview, } from "../hooks/useinterview.js";
+import { useInterview } from "../hooks/useinterview.js";
 import { useState,useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
+import { generateResumePdf } from "../services/interview.api.js";
 
 const getQuestionCount = (report) =>
   (report.technicalQuestions?.length ?? 0) +
@@ -50,6 +51,8 @@ function QuestionList({ title, questions, type }) {
 
 function Interview() {
   const [activeNav, setActiveNav] = useState("technical");
+  const [generatingResume, setGeneratingResume] = useState(false);
+  const [resumeError, setResumeError] = useState("");
   const { report, getReportById } = useInterview();
   const { interviewId } = useParams();
 
@@ -75,6 +78,36 @@ function Interview() {
   const behavioralQuestions = report.behavioralQuestions ?? [];
   const preparationPlan = report.preparationPlan ?? [];
 
+  const handleGenerateResume = async () => {
+    setGeneratingResume(true);
+    setResumeError("");
+    try {
+      const pdfBlob = await generateResumePdf(interviewId);
+      const downloadUrl = window.URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = `resume_${interviewId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (error) {
+      const responseData = error.response?.data;
+      if (responseData instanceof Blob) {
+        try {
+          const errorBody = JSON.parse(await responseData.text());
+          setResumeError(errorBody.message || "Could not generate your resume.");
+        } catch {
+          setResumeError("Could not generate your resume. Please try again.");
+        }
+      } else {
+        setResumeError(responseData?.message || "Could not generate your resume. Please try again.");
+      }
+    } finally {
+      setGeneratingResume(false);
+    }
+  };
+
 
 
   return (
@@ -96,10 +129,23 @@ function Interview() {
               areas that will make the biggest difference.
             </p>
           </div>
-          <a className="header-action" href="#preparation-plan">
-            View preparation plan <span aria-hidden="true">↓</span>
-          </a>
+          <div className="report-actions">
+            <button
+              className="header-action"
+              type="button"
+              onClick={handleGenerateResume}
+              disabled={generatingResume}
+              aria-busy={generatingResume}
+            >
+              {generatingResume ? "Generating resume..." : "Generate & download resume"}
+              <span aria-hidden="true">{generatingResume ? "…" : "↓"}</span>
+            </button>
+            <a className="header-action" href="#preparation-plan">
+              View preparation plan <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </header>
+        {resumeError && <p className="resume-error" role="alert">{resumeError}</p>}
 
         <section className="overview-grid" aria-label="Report overview">
           <article className="score-card">
@@ -155,6 +201,11 @@ function Interview() {
               <span className="context-icon" aria-hidden="true">▤</span>
               <div>
                 <h3>Job description</h3>
+                {report.jobUrl && (
+                  <a href={report.jobUrl} target="_blank" rel="noopener noreferrer">
+                    View original job posting
+                  </a>
+                )}
                 <p>{report.jobDescription || "No job description provided."}</p>
               </div>
             </article>

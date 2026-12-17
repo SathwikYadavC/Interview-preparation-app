@@ -133,6 +133,40 @@
     font-size: 1.05rem;
   }
 
+  .job-input-help {
+    margin: -0.3rem 0 0.8rem;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .job-input-modes {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+
+    button {
+      border: 1px solid #465064;
+      border-radius: 0.45rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--field-bg);
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.75rem;
+    }
+
+    button[aria-pressed="true"] {
+      border-color: var(--pink);
+      color: var(--text);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
+    }
+  }
+
   .badge {
     flex: 0 0 auto;
     border-radius: 0.25rem;
@@ -180,6 +214,29 @@
     min-height: 20rem;
   }
 
+  .job-link {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #30394a;
+    border-radius: 0.55rem;
+    padding: 0.9rem;
+    background: var(--field-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+
+    &::placeholder {
+      color: #929aaa;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--pink);
+      outline: none;
+      box-shadow: 0 0 0 3px rgb(241 38 104 / 14%);
+    }
+  }
+
   .profile-field {
     display: flex;
     flex-direction: column;
@@ -191,6 +248,46 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
+  }
+
+  .skills-heading {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-chip {
+    border: 1px solid #465064;
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    background: var(--field-bg);
+    color: var(--text);
+    font-size: 0.75rem;
+  }
+
+  .skills-empty,
+  .submit-error {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .skills-empty {
+    color: var(--muted);
+  }
+
+  .submit-error {
+    padding: 0 1.5rem 1rem;
+    color: #ff829c;
   }
 
   .upload-zone {

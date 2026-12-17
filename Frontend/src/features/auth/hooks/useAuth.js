@@ -6,11 +6,18 @@ export const useAuth = () => {
     const context =  useContext(AuthContext);
     const {user, setUser, loading, setLoading} = context;
 
+    const updateUserSkills = (skills) => {
+        setUser((currentUser) => currentUser ? { ...currentUser, skills } : currentUser);
+    }
+
     const handleLogin = async (email, password) => {
         setLoading(true);
-        const data = await login({email, password});
-        setUser(data.user);
-        setLoading(false);
+        try {
+            const data = await login({email, password});
+            setUser(data.user);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const handleRegister = async (username, email, password) => {
@@ -46,6 +53,6 @@ export const useAuth = () => {
 
     }, [])
 
-    return { user, loading, handleLogin, handleRegister, handleLogout, getCurrentUser };
+    return { user, loading, handleLogin, handleRegister, handleLogout, getCurrentUser, updateUserSkills };
          
 }

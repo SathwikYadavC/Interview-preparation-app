@@ -6,15 +6,22 @@ const api = axios.create({
 });
 
 /**
- * @description Service to generate an interview report based on user self description, resume pdf and job description.
+ * @description Generate an interview report from a pasted job description or job posting link.
  */
 
-export const generateInterviewReport = async ({jobDescription, selfDescription, resumeFile}) => {
+export const generateInterviewReport = async ({jobDescription, jobUrl, selfDescription, resumeFile}) => {
 
     const formData = new FormData();
-    formData.append("jobDescription", jobDescription);
+    if (jobDescription) {
+        formData.append("jobDescription", jobDescription);
+    }
+    if (jobUrl) {
+        formData.append("jobUrl", jobUrl);
+    }
     formData.append("selfDescription", selfDescription);
-    formData.append("resume", resumeFile);
+    if (resumeFile) {
+        formData.append("resume", resumeFile);
+    }
 
     const response = await api.post("/api/interview", formData, {
         headers: {
@@ -41,5 +48,14 @@ export const getInterviewReportById = async (interviewId) => {
 
 export const getAllInterviewReports = async () => {
     const response = await api.get("/api/interview/reports");
+    return response.data;
+}
+
+export const generateResumePdf = async (interviewReportId) => {
+    const response = await api.post(
+        `/api/interview/resume/pdf/${interviewReportId}`,
+        null,
+        { responseType: "blob" }
+    );
     return response.data;
 }

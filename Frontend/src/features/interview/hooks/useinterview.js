@@ -14,16 +14,17 @@ export const useInterview = () => {
 
     const { loading, setLoading, report, setReport, reports, setReports } = context;
 
-    const generateReport = async ({jobDescription, selfDescription, resumeFile}) => {
+    const generateReport = async ({jobDescription, jobUrl, selfDescription, resumeFile}) => {
         setLoading(true);
         try {
-            const response = await generateInterviewReport({jobDescription, selfDescription, resumeFile});
+            const response = await generateInterviewReport({jobDescription, jobUrl, selfDescription, resumeFile});
             setReport(response.interviewReport);
-            return response.interviewReport;
+            return response;
         
         }
         catch (error) {
             console.error("Error generating interview report:", error);
+            throw error;
         }
         finally {
             setLoading(false);

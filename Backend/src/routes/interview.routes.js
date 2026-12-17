@@ -7,7 +7,7 @@ const interviewRouter = express.Router();
 
 /**
  * @route POST /api/interview
- * @desc Create a new interview report on the basis of user self description, resume pdf and job description.
+ * @desc Create an interview report using a pasted job description or a public job posting link.
  * @access Private
  */
 interviewRouter.post('/', authMiddleware.authUser, upload.single("resume") , interviewController.generateInterviewReportController); 
@@ -25,5 +25,12 @@ interviewRouter.get('/report/:interviewId', authMiddleware.authUser, interviewCo
  * @access Private
  */
 interviewRouter.get('/reports', authMiddleware.authUser, interviewController.getAllInterviewReportsController);
+
+/**
+ * @route POST /api/interview/resume/pdf/:interviewReportId
+ * @desc Generate and download a resume PDF for an interview report.
+ * @access Private
+ */
+interviewRouter.post('/resume/pdf/:interviewReportId', authMiddleware.authUser, interviewController.generateResumePdfController);
 
 module.exports = interviewRouter;

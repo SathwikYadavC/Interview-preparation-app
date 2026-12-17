@@ -3,7 +3,9 @@ const mongoose = require('mongoose');
 
 /**
  * - job description schema : string
+ * - job posting url : string
  * - resume text : string
+ * - resume skills : [String]
  * - Self Description : String
  * 
  * - match Score : Number
@@ -106,8 +108,15 @@ const interviewReportSchema = new mongoose.Schema({
         type: String,
         required: [true, "Job Description is required"]
     },
+    jobUrl: {
+        type: String
+    },
     resume: {
         type: String
+    },
+    resumeSkills: {
+        type: [String],
+        default: []
     },
     selfDescription: {
         type: String
